@@ -1,0 +1,40 @@
+name: Build Shadow JAR
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.14"
+
+      - name: Build mod
+        run: gradle build
+
+      - name: Publish the JAR
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: shadow-latest
+          name: Shadow Client - latest build
+          body: "Latest automated Shadow Client build for Minecraft 1.21.11 Fabric."
+          files: build/libs/shadow-1.0.0.jar
+          make_latest: true
+          overwrite_files: true
