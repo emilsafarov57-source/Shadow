@@ -1,25 +1,34 @@
-# Shadow
+# Shadow Client
 
-A lightweight client-side visual HUD mod for Minecraft Java 1.21.11 using Fabric.
+A client-side visual HUD mod for Minecraft Java 1.21.11 (Fabric).
 
-## Features
-- Minimal Shadow HUD panel
-- FPS and player coordinates
-- Client-side only; no server changes
-- Toggle the HUD with **Right Shift**
+## Visual modules
+- FPS counter
+- XYZ coordinates
+- Facing direction
+- Health and armor
+- Hunger
+- Horizontal movement speed
+- Block light level
+- Multiplayer ping (when available)
+- In-game clock
+- Biome name
+- Four accent color themes
+- HUD visibility toggle
+
+## Controls
+- **Right Shift** — show/hide HUD
+- **Right Control** — cycle accent color
+- Both keybinds can be changed in Minecraft Options → Controls.
 
 ## Build
-Requires JDK 21 and Gradle.
+Requires Java 21 and Gradle 8.14 or newer.
 
 ```bash
 gradle build
 ```
 
-The mod jar is created in `build/libs/`.
+The installable mod is `build/libs/shadow-1.0.0.jar`. The sources JAR is not needed to play.
 
 ## Install
-1. Install Fabric Loader for Minecraft 1.21.11.
-2. Put the built `shadow-*.jar` into your Minecraft `mods` folder.
-3. Launch the Fabric 1.21.11 profile.
-
-Fabric API is included as a dependency and must also be installed.
+Install Fabric Loader for Minecraft 1.21.11 and Fabric API, then put only `shadow-1.0.0.jar` in the Minecraft `mods` folder.
